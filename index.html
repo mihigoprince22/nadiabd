@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Nadia | December 10 Birth Flower (Statice)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07070b;
+      --panel: #111218;
+      --panel-2: #161822;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f8;
+      --muted: #8b90a0;
+      --accent: #b794f4;
+      --gold: #ebd89b;
+      --green: #7ee787;
+      --blue: #79c0ff;
+      --purple: #d2a8ff;
+      --orange: #ffa657;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #141222 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 12px 36px;
+      overflow-x: hidden;
+    }
+
+    /* Tap-to-open intro curtain (unlocks browser audio autoplay) */
+    .gift-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at center, #17132a 0%, #060609 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .gift-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gift-card {
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      background: rgba(17, 18, 24, 0.9);
+      border: 1px solid rgba(183, 148, 244, 0.28);
+      border-radius: 18px;
+      padding: 34px 26px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .gift-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .gift-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .gift-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .open-gift-btn {
+      margin-top: 8px;
+      appearance: none;
+      border: 1px solid rgba(183, 148, 244, 0.6);
+      background: linear-gradient(135deg, rgba(183, 148, 244, 0.25), rgba(121, 192, 255, 0.18));
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 12px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 0 24px rgba(183, 148, 244, 0.25);
+    }
+
+    .open-gift-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(183, 148, 244, 0.42);
+      background: linear-gradient(135deg, rgba(183, 148, 244, 0.36), rgba(121, 192, 255, 0.26));
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top action bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 4px 2px;
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--panel-2);
+      border-color: rgba(183, 148, 244, 0.45);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: rgba(183, 148, 244, 0.16);
+      border-color: rgba(183, 148, 244, 0.5);
+      color: #efe7ff;
+    }
+
+    .btn-primary:hover {
+      background: rgba(183, 148, 244, 0.25);
+    }
+
+    /* Window Chrome */
+    .window {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: #15161f;
+      border-bottom: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+
+    .tab-pill {
+      background: #0d0e14;
+      color: #d7dae5;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e6b450;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e6b450;
+      box-shadow: 0 0 8px #e6b450;
+    }
+
+    .status-pill.done {
+      color: var(--green);
+    }
+    .status-pill.done .status-dot {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Code Editor Section */
+    .code-body {
+      padding: 14px 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      background: #0d0e14;
+      overflow-x: auto;
+    }
+
+    .code-line {
+      display: flex;
+      gap: 14px;
+      white-space: pre;
+    }
+
+    .ln {
+      color: #464b5d;
+      user-select: none;
+      min-width: 18px;
+      text-align: right;
+    }
+
+    .c-comm { color: #6a737d; }
+    .c-kw { color: var(--purple); }
+    .c-fn { color: var(--blue); }
+    .c-str { color: var(--green); }
+    .c-num { color: var(--orange); }
+    .c-var { color: #e2e8f0; }
+
+    .terminal-strip {
+      border-top: 1px solid var(--border);
+      background: #0a0b10;
+      padding: 10px 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #a9b1c6;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 140px;
+      height: 8px;
+      background: #1b1e2b;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #79c0ff, #b794f4);
+      transition: width 0.08s linear;
+    }
+
+    /* Preview Studio Grid */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 155px minmax(0, 1fr) 155px;
+      background: #050508;
+      align-items: stretch;
+    }
+
+    .side-panel {
+      padding: 16px 14px;
+      background: #0d0e14;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .side-panel.left {
+      border-right: 1px solid var(--border);
+    }
+
+    .side-panel.right {
+      border-left: 1px solid var(--border);
+    }
+
+    .metric-label {
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .metric-value {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Center Flower Canvas Stage */
+    .canvas-stage {
+      position: relative;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    #flowerCanvas {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      aspect-ratio: 9 / 14;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.32);
+      pointer-events: none;
+    }
+
+    /* Soundtrack Bar */
+    .music-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .music-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .music-info strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .spotify-link {
+      color: #1ed760;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+    }
+
+    .spotify-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Card View Mode */
+    body.card-mode .editor-window {
+      display: none;
+    }
+
+    body.card-mode .preview-grid {
+      grid-template-columns: 1fr;
+    }
+
+    body.card-mode .side-panel {
+      display: none;
+    }
+
+    body.card-mode #flowerCanvas {
+      max-width: 480px;
+    }
+
+    @media (max-width: 680px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel.left,
+      .side-panel.right {
+        border: none;
+        border-top: 1px solid var(--border);
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .side-panel > div {
+        min-width: 82px;
+      }
+
+      .canvas-stage {
+        order: -1;
+        min-height: 430px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Tap-to-open intro curtain: unlocks browser autoplay for song.mp3 -->
+  <div id="giftOverlay" class="gift-overlay">
+    <div class="gift-card">
+      <div class="gift-date">December 10 · Birth Flower</div>
+      <h1 class="gift-title">Happy Birthday, Nadia</h1>
+      <p class="gift-sub">Your birthday flower, Statice, stands for an unchanging heart. Tap below to watch it bloom.</p>
+      <button id="openGiftBtn" class="open-gift-btn" type="button">✦ Open Your Gift</button>
+    </div>
+  </div>
+
+  <!-- Local background MP3 player -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <div class="app-shell">
+    <!-- Top Controls -->
+    <div class="topbar">
+      <div class="brand-tag">
+        <span class="brand-dot"></span>
+        <span id="brandTagText">birth_flower.py · Nadia · Dec 10</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="replayBtn" class="btn btn-primary" type="button">↻ Replay Bloom</button>
+        <button id="pauseBtn" class="btn" type="button">⏸ Pause</button>
+        <button id="muteBtn" class="btn" type="button" style="display:none;">🔊 Mute</button>
+        <button id="viewToggleBtn" class="btn" type="button">Card View</button>
+      </div>
+    </div>
+
+    <!-- IDE Editor Window -->
+    <section class="window editor-window" aria-label="Python Script Editor">
+      <div class="window-bar">
+        <div class="traffic-lights">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span class="tab-pill">birth_flower.py</span>
+        <span id="editorStatus" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="editorStatusText">running</span>
+        </span>
+      </div>
+
+      <div class="code-body">
+        <div class="code-line"><span class="ln">1</span><span><span class="c-comm"># birth_flower.py (December 10)</span></span></div>
+        <div class="code-line"><span class="ln">2</span><span><span class="c-kw">from</span> <span class="c-var">particle_assemble</span> <span class="c-kw">import</span> <span class="c-fn">render</span></span></div>
+        <div class="code-line"><span class="ln">3</span><span></span></div>
+        <div class="code-line"><span class="ln">4</span><span><span class="c-var">NAME</span>    = <span class="c-str" id="codeName">"Nadia"</span></span></div>
+        <div class="code-line"><span class="ln">5</span><span><span class="c-var">DATE</span>    = <span class="c-str" id="codeDate">"December 10"</span></span></div>
+        <div class="code-line"><span class="ln">6</span><span><span class="c-var">FLOWER</span>  = <span class="c-str" id="codeFlower">"Statice"</span></span></div>
+        <div class="code-line"><span class="ln">7</span><span><span class="c-var">MEANING</span> = <span class="c-str" id="codeMeaning">"unchanging heart"</span></span></div>
+        <div class="code-line"><span class="ln">8</span><span></span></div>
+        <div class="code-line"><span class="ln">9</span><span><span class="c-fn">render</span>(<span class="c-str">"statice.jpg"</span>, <span class="c-str">"Nadia_Dec10.mp4"</span>, mode=<span class="c-str">"grow"</span>, rough=<span class="c-num" id="codeRough">0.5</span>, thresh=<span class="c-num">12</span>)</span></div>
+        <div class="code-line"><span class="ln">10</span><span><span class="c-fn">print</span>(<span class="c-str">f"{DATE} - Happy Birthday, {NAME}!"</span>)</span></div>
+      </div>
+
+      <div class="terminal-strip">
+        <div>$ python birth_flower.py</div>
+        <div id="termPoints">points 0 · flower Statice (unchanging heart) · Nadia</div>
+        <div class="progress-row">
+          <span>rendering</span>
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          <span id="progressText">0/300 · 0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Particle Preview Window -->
+    <section class="window" aria-label="Particle Flower Preview">
+      <div class="window-bar">
+        <div class="traffic-lights">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span>particles · preview</span>
+        <span id="previewStatus" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="previewStatusText">blooming</span>
+        </span>
+      </div>
+
+      <div class="preview-grid">
+        <!-- Left Parameters -->
+        <aside class="side-panel left">
+          <div>
+            <div class="metric-label">Image</div>
+            <div class="metric-value" id="paramFlower">Statice</div>
+          </div>
+          <div>
+            <div class="metric-label">Motion</div>
+            <div class="metric-value">grow</div>
+          </div>
+          <div class="slider-wrap">
+            <div class="metric-label">Wind: <span id="windVal">0.3</span></div>
+            <input id="windSlider" type="range" min="0" max="2" step="0.1" value="0.3" aria-label="Wind strength" />
+          </div>
+          <div class="slider-wrap">
+            <div class="metric-label">Rough: <span id="roughVal">0.5</span></div>
+            <input id="roughSlider" type="range" min="0" max="1.5" step="0.1" value="0.5" aria-label="Particle roughness" />
+          </div>
+          <div>
+            <div class="metric-label">Thresh</div>
+            <div class="metric-value">12</div>
+          </div>
+        </aside>
+
+        <!-- Center Flower Canvas -->
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="flowerCanvas" width="540" height="840"></canvas>
+          <span class="canvas-hint">touch / brush flower</span>
+        </div>
+
+        <!-- Right Telemetry -->
+        <aside class="side-panel right">
+          <div>
+            <div class="metric-label">Points</div>
+            <div class="metric-value" id="statPoints">0</div>
+          </div>
+          <div>
+            <div class="metric-label">Frame</div>
+            <div class="metric-value" id="statFrame">0 / 300</div>
+          </div>
+          <div>
+            <div class="metric-label">Time</div>
+            <div class="metric-value" id="statTime">0.0 s</div>
+          </div>
+          <div>
+            <div class="metric-label">FPS</div>
+            <div class="metric-value" id="statFps">60.0</div>
+          </div>
+          <div>
+            <div class="metric-label">Recipient</div>
+            <div class="metric-value" id="paramRecipient" style="color: var(--accent);">Nadia</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Clean Soundtrack Bar -->
+    <section class="music-card" aria-label="Birthday Soundtrack">
+      <div class="music-info">
+        <span class="music-dot"></span>
+        <span><strong>Children of Yeshua</strong> · Odeal</span>
+      </div>
+      <div class="music-controls">
+        <button id="musicToggleBtn" class="btn" type="button" style="display:none;">⏸ Pause Song</button>
+        <a id="spotifyOpenLink" class="spotify-link" href="https://open.spotify.com/track/6XMnXOLkpsXGYW6KeH3GtZ?si=a314f0650a56418c" target="_blank" rel="noopener noreferrer">Open on Spotify ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Flower image source -->
+  <img id="flowerSource" src="statice.jpg" alt="Statice birth flower" style="display:none;" />
+
+  <script>
+    // =========================================================================
+    // EASY CUSTOMIZATION: Edit any value below before publishing
+    // =========================================================================
+    const CONFIG = {
+      name: "Nadia",
+      date: "December 10",
+      flower: "Statice",
+      meaning: "unchanging heart",
+      spotifyTrackId: "6XMnXOLkpsXGYW6KeH3GtZ",
+      musicFile: "song.mp3", // Set to "song.mp3" in your repo / Netlify folder
+      musicStartSec: 0, // Start time in seconds for song.mp3 (e.g. 56 for 0:56)
+      thresh: 12,
+      totalFrames: 300
+    };
+
+    (function () {
+      const canvas = document.getElementById("flowerCanvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently: false });
+      const sourceImg = document.getElementById("flowerSource");
+      const bgMusic = document.getElementById("bgMusic");
+      const giftOverlay = document.getElementById("giftOverlay");
+      const openGiftBtn = document.getElementById("openGiftBtn");
+
+      const replayBtn = document.getElementById("replayBtn");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const muteBtn = document.getElementById("muteBtn");
+      const musicToggleBtn = document.getElementById("musicToggleBtn");
+      const viewToggleBtn = document.getElementById("viewToggleBtn");
+      const windSlider = document.getElementById("windSlider");
+      const roughSlider = document.getElementById("roughSlider");
+
+      const windValEl = document.getElementById("windVal");
+      const roughValEl = document.getElementById("roughVal");
+      const codeRoughEl = document.getElementById("codeRough");
+      const statPointsEl = document.getElementById("statPoints");
+      const statFrameEl = document.getElementById("statFrame");
+      const statTimeEl = document.getElementById("statTime");
+      const statFpsEl = document.getElementById("statFps");
+      const termPointsEl = document.getElementById("termPoints");
+      const progressFillEl = document.getElementById("progressFill");
+      const progressTextEl = document.getElementById("progressText");
+      const editorStatusEl = document.getElementById("editorStatus");
+      const editorStatusTextEl = document.getElementById("editorStatusText");
+      const previewStatusEl = document.getElementById("previewStatus");
+      const previewStatusTextEl = document.getElementById("previewStatusText");
+
+      // Apply CONFIG labels
+      document.getElementById("codeName").textContent = `"${CONFIG.name}"`;
+      document.getElementById("codeDate").textContent = `"${CONFIG.date}"`;
+      document.getElementById("codeFlower").textContent = `"${CONFIG.flower}"`;
+      document.getElementById("codeMeaning").textContent = `"${CONFIG.meaning}"`;
+      document.getElementById("paramFlower").textContent = CONFIG.flower;
+      document.getElementById("paramRecipient").textContent = CONFIG.name;
+      document.getElementById("brandTagText").textContent = `birth_flower.py · ${CONFIG.name} · ${CONFIG.date}`;
+      document.getElementById("spotifyOpenLink").href =
+        `https://open.spotify.com/track/${CONFIG.spotifyTrackId}`;
+
+      const W = canvas.width;
+      const H = canvas.height;
+      const TOTAL_FRAMES = CONFIG.totalFrames;
+      const THRESH = CONFIG.thresh;
+
+      let particles = [];
+      let confetti = [];
+      let frame = 0;
+      let elapsedSec = 0;
+      let isPaused = true;
+      let windStrength = parseFloat(windSlider.value);
+      let roughness = parseFloat(roughSlider.value);
+      let rafId = null;
+      let lastTs = 0;
+      let fpsSmooth = 60;
+      let pointer = { active: false, x: -999, y: -999 };
+      let hasLocalAudio = false;
+
+      const pixelBuffer = ctx.createImageData(W, H);
+      const data32 = new Uint32Array(pixelBuffer.data.buffer);
+
+      function spaceOut(text) {
+        return text.toUpperCase().split("").join(" ");
+      }
+
+      function initConfetti() {
+        confetti = [];
+        for (let i = 0; i < 48; i++) {
+          confetti.push({
+            x: Math.random() * W,
+            y: Math.random() * (H * 0.34),
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: 0.35 + Math.random() * 0.85,
+            w: 3 + Math.random() * 5,
+            h: 2 + Math.random() * 4,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.06,
+            alpha: 0.45 + Math.random() * 0.5
+          });
+        }
+      }
+
+      function buildParticlesFromImage() {
+        const off = document.createElement("canvas");
+        const targetW = Math.floor(W * 0.84);
+        const targetH = Math.floor(H * 0.62);
+        const ratio = Math.min(targetW / sourceImg.naturalWidth, targetH / sourceImg.naturalHeight);
+        const drawW = Math.max(1, Math.floor(sourceImg.naturalWidth * ratio));
+        const drawH = Math.max(1, Math.floor(sourceImg.naturalHeight * ratio));
+
+        off.width = drawW;
+        off.height = drawH;
+        const octx = off.getContext("2d");
+        octx.drawImage(sourceImg, 0, 0, drawW, drawH);
+        const imgData = octx.getImageData(0, 0, drawW, drawH).data;
+
+        const offsetX = Math.floor((W - drawW) / 2);
+        const offsetY = Math.floor((H - drawH) / 2) - 8;
+
+        const raw = [];
+        let minY = H, maxY = 0;
+
+        const step = 2;
+        for (let y = 0; y < drawH; y += step) {
+          for (let x = 0; x < drawW; x += step) {
+            const idx = (y * drawW + x) * 4;
+            const r = imgData[idx];
+            const g = imgData[idx + 1];
+            const b = imgData[idx + 2];
+            const lum = (r + g + b) / 3;
+            if (lum > THRESH) {
+              const tx = x + offsetX;
+              const ty = y + offsetY;
+              if (ty < minY) minY = ty;
+              if (ty > maxY) maxY = ty;
+              raw.push({ tx, ty, r, g, b });
+            }
+          }
+        }
+
+        const spanY = Math.max(1, maxY - minY);
+        particles = raw.map((pt) => {
+          const normY = (maxY - pt.ty) / spanY;
+          const angle = Math.random() * Math.PI * 2;
+          const dist = (Math.random() * 0.75 + 0.25) * 68;
+          return {
+            tx: pt.tx,
+            ty: pt.ty,
+            r: pt.r,
+            g: pt.g,
+            b: pt.b,
+            tStart: normY * 0.66 + Math.random() * 0.14,
+            tDur: 0.22 + Math.random() * 0.08,
+            dx: Math.cos(angle) * dist,
+            dy: Math.sin(angle) * dist - 14,
+            phase: Math.random() * Math.PI * 2,
+            swayFactor: 0.25 + normY * 0.95,
+            ox: 0,
+            oy: 0
+          };
+        });
+
+        const countText = particles.length.toLocaleString();
+        statPointsEl.textContent = (particles.length / 1000).toFixed(1) + "k";
+        termPointsEl.textContent = `points ${countText} · flower ${CONFIG.flower} (${CONFIG.meaning}) · ${CONFIG.name}`;
+      }
+
+      function tryStartLocalAudio() {
+        if (!CONFIG.musicFile) return;
+        try {
+          if (!bgMusic.getAttribute("src")) {
+            bgMusic.src = CONFIG.musicFile;
+          }
+          if (CONFIG.musicStartSec > 0) {
+            bgMusic.currentTime = CONFIG.musicStartSec;
+          }
+          const playPromise = bgMusic.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(() => {
+                hasLocalAudio = true;
+                muteBtn.style.display = "inline-flex";
+                musicToggleBtn.style.display = "inline-flex";
+                muteBtn.textContent = "🔊 Mute";
+                musicToggleBtn.textContent = "⏸ Pause Song";
+              })
+              .catch(() => {});
+          }
+        } catch (err) {}
+      }
+
+      function resetBloom() {
+        frame = 0;
+        elapsedSec = 0;
+        isPaused = false;
+        pauseBtn.textContent = "⏸ Pause";
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].ox = 0;
+          particles[i].oy = 0;
+        }
+        if (hasLocalAudio) {
+          try {
+            bgMusic.currentTime = CONFIG.musicStartSec;
+            bgMusic.play().catch(() => {});
+            musicToggleBtn.textContent = "⏸ Pause Song";
+          } catch (err) {}
+        }
+        updateStatusBadges(false);
+      }
+
+      function updateStatusBadges(done) {
+        if (done) {
+          editorStatusEl.classList.add("done");
+          previewStatusEl.classList.add("done");
+          editorStatusTextEl.textContent = "complete";
+          previewStatusTextEl.textContent = "bloomed";
+        } else {
+          editorStatusEl.classList.remove("done");
+          previewStatusEl.classList.remove("done");
+          editorStatusTextEl.textContent = isPaused ? "paused" : "running";
+          previewStatusTextEl.textContent = isPaused ? "paused" : "blooming";
+        }
+      }
+
+      function renderFrame(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        if (dt > 0) {
+          fpsSmooth = fpsSmooth * 0.9 + (1 / dt) * 0.1;
+        }
+
+        if (!isPaused) {
+          if (frame < TOTAL_FRAMES) {
+            frame = Math.min(TOTAL_FRAMES, frame + 1);
+          }
+          elapsedSec += dt;
+        }
+
+        const progress = frame / TOTAL_FRAMES;
+        updateStatusBadges(frame >= TOTAL_FRAMES);
+
+        data32.fill(0xff000000);
+
+        const timeWave = elapsedSec * 1.65;
+        const roughScale = roughness;
+        const wind = windStrength;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const localP = (progress - p.tStart) / p.tDur;
+          if (localP <= 0) continue;
+
+          const clamped = localP >= 1 ? 1 : localP;
+          const inv = 1 - clamped;
+          const ease = 1 - inv * inv * inv;
+
+          const swayX = wind * Math.sin(timeWave + p.phase + p.ty * 0.012) * 3.8 * p.swayFactor * ease;
+          const swayY = wind * Math.cos(timeWave * 0.8 + p.phase) * 1.1 * p.swayFactor * ease;
+
+          let x = p.tx + p.dx * roughScale * (1 - ease) + swayX + p.ox;
+          let y = p.ty + p.dy * roughScale * (1 - ease) + swayY + p.oy;
+
+          if (pointer.active && clamped > 0.3) {
+            const ddx = x - pointer.x;
+            const ddy = y - pointer.y;
+            const d2 = ddx * ddx + ddy * ddy;
+            if (d2 < 3600 && d2 > 1) {
+              const dist = Math.sqrt(d2);
+              const force = (1 - dist / 60) * 6.5;
+              p.ox += (ddx / dist) * force;
+              p.oy += (ddy / dist) * force;
+            }
+          }
+
+          p.ox *= 0.92;
+          p.oy *= 0.92;
+
+          const ix = x | 0;
+          const iy = y | 0;
+          if (ix >= 0 && ix < W - 1 && iy >= 0 && iy < H - 1) {
+            const bright = Math.min(1.15, ease * 1.12);
+            const r = Math.min(255, (p.r * bright) | 0);
+            const g = Math.min(255, (p.g * bright) | 0);
+            const b = Math.min(255, (p.b * bright) | 0);
+            const col = (255 << 24) | (b << 16) | (g << 8) | r;
+            const idx = iy * W + ix;
+            data32[idx] = col;
+            data32[idx + 1] = col;
+            data32[idx + W] = col;
+          }
+        }
+
+        ctx.putImageData(pixelBuffer, 0, 0);
+
+        for (let i = 0; i < confetti.length; i++) {
+          const c = confetti[i];
+          if (!isPaused) {
+            c.x += c.vx + wind * 0.45;
+            c.y += c.vy;
+            c.rot += c.vrot;
+            if (c.y > H * 0.36) {
+              c.y = -8;
+              c.x = Math.random() * W;
+            }
+            if (c.x < 0) c.x = W;
+            if (c.x > W) c.x = 0;
+          }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = `rgba(235, 218, 158, ${c.alpha.toFixed(2)})`;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = "rgba(245, 245, 248, 0.94)";
+        ctx.font = '500 21px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(spaceOut(`HAPPY BIRTHDAY, ${CONFIG.name}`), W / 2, 68);
+
+        ctx.fillStyle = "rgba(195, 198, 212, 0.78)";
+        ctx.font = '500 13px "JetBrains Mono", monospace';
+        ctx.fillText(spaceOut(CONFIG.date), W / 2, 100);
+
+        ctx.fillStyle = "rgba(250, 250, 252, 0.96)";
+        ctx.font = '600 42px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(CONFIG.flower, W / 2, H - 92);
+
+        ctx.fillStyle = "rgba(188, 178, 210, 0.85)";
+        ctx.font = 'italic 400 20px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(CONFIG.meaning, W / 2, H - 52);
+
+        const pct = Math.round(progress * 100);
+        statFrameEl.textContent = `${frame} / ${TOTAL_FRAMES}`;
+        statTimeEl.textContent = `${elapsedSec.toFixed(1)} s`;
+        statFpsEl.textContent = fpsSmooth.toFixed(1);
+        progressFillEl.style.width = `${pct}%`;
+        progressTextEl.textContent = `${frame}/${TOTAL_FRAMES} · ${pct}%`;
+
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      function updatePointer(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        pointer.x = ((clientX - rect.left) / rect.width) * W;
+        pointer.y = ((clientY - rect.top) / rect.height) * H;
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        pointer.active = true;
+        updatePointer(e);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (pointer.active) updatePointer(e);
+      });
+      window.addEventListener("pointerup", () => {
+        pointer.active = false;
+      });
+
+      openGiftBtn.addEventListener("click", () => {
+        giftOverlay.classList.add("hidden");
+        isPaused = false;
+        pauseBtn.textContent = "⏸ Pause";
+        tryStartLocalAudio();
+      });
+
+      replayBtn.addEventListener("click", resetBloom);
+
+      pauseBtn.addEventListener("click", () => {
+        isPaused = !isPaused;
+        pauseBtn.textContent = isPaused ? "▶ Resume" : "⏸ Pause";
+        if (hasLocalAudio) {
+          if (isPaused) {
+            bgMusic.pause();
+            musicToggleBtn.textContent = "▶ Play Song";
+          } else {
+            bgMusic.play().catch(() => {});
+            musicToggleBtn.textContent = "⏸ Pause Song";
+          }
+        }
+        updateStatusBadges(frame >= TOTAL_FRAMES);
+      });
+
+      musicToggleBtn.addEventListener("click", () => {
+        if (!hasLocalAudio) return;
+        if (bgMusic.paused) {
+          bgMusic.play().catch(() => {});
+          musicToggleBtn.textContent = "⏸ Pause Song";
+        } else {
+          bgMusic.pause();
+          musicToggleBtn.textContent = "▶ Play Song";
+        }
+      });
+
+      muteBtn.addEventListener("click", () => {
+        bgMusic.muted = !bgMusic.muted;
+        muteBtn.textContent = bgMusic.muted ? "🔇 Unmute" : "🔊 Mute";
+      });
+
+      viewToggleBtn.addEventListener("click", () => {
+        const isCard = document.body.classList.toggle("card-mode");
+        viewToggleBtn.textContent = isCard ? "Studio View" : "Card View";
+      });
+
+      windSlider.addEventListener("input", () => {
+        windStrength = parseFloat(windSlider.value);
+        windValEl.textContent = windStrength.toFixed(1);
+      });
+
+      roughSlider.addEventListener("input", () => {
+        roughness = parseFloat(roughSlider.value);
+        roughValEl.textContent = roughness.toFixed(1);
+        codeRoughEl.textContent = roughness.toFixed(1);
+      });
+
+      function startApp() {
+        initConfetti();
+        buildParticlesFromImage();
+        if (rafId) cancelAnimationFrame(rafId);
+        lastTs = 0;
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      if (sourceImg.complete && sourceImg.naturalWidth > 0) {
+        startApp();
+      } else {
+        sourceImg.addEventListener("load", startApp);
+      }
+    })();
+  </script>
+</body>
+</html>
