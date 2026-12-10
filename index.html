@@ -509,6 +509,24 @@
     #viewToggleBtn {
   display: none;
 }
+    .photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.photo-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+}
   </style>
 </head>
 <body>
@@ -522,7 +540,14 @@
       <button id="openGiftBtn" class="open-gift-btn" type="button">✦ Open Your Gift</button>
     </div>
   </div>
-
+<section class="photo-gallery" aria-label="Photos of Nadia">
+  <div class="photo-card">
+    <img src="nadia1.jpg" alt="Nadia graduation portrait" />
+  </div>
+  <div class="photo-card">
+    <img src="nadia2.jpg" alt="Nadia holding rose bouquets" />
+  </div>
+</section>
   <!-- Local background MP3 player -->
   <audio id="bgMusic" loop preload="auto"></audio>
 
